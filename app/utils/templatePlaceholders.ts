@@ -29,6 +29,21 @@ export function fillPlaceholders(markdown: string, values: Record<string, string
   })
 }
 
+/** The placeholders still empty in this text, once each: {name:a} and {name:b} count separately */
+export function blankPlaceholders(markdown: string, values: Record<string, string>) {
+  const blanks = new Set<string>()
+  for (const [, name] of markdown.matchAll(pattern)) {
+    const key = name!.trim()
+    if (key && !values[key]?.trim()) blanks.add(key)
+  }
+  return [...blanks]
+}
+
+/** "1 blank", "3 blanks" */
+export function blanksLabel(count: number) {
+  return `${count} ${count === 1 ? 'blank' : 'blanks'}`
+}
+
 /**
  * Turns {name} in rendered template text into <template-placeholder> nodes,
  * which ContentRenderer shows with the TemplatePlaceholder component. With

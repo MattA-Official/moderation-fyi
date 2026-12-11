@@ -9,6 +9,11 @@ const links = [
   { label: 'About', to: '/about' },
 ]
 
+// The homepage, search results and error pages have a large search of their
+// own, so the header's would be a second box doing the same job
+const error = useError()
+const hasOwnSearch = computed(() => route.path === '/' || route.path === '/search' || !!error.value)
+
 function isCurrent(to: string) {
   return route.path === to || route.path.startsWith(`${to}/`)
 }
@@ -53,7 +58,10 @@ function isCurrent(to: string) {
         />
       </div>
 
-      <div class="order-4 md:order-none w-full md:w-64 pb-2 md:pb-0">
+      <div
+        v-if="!hasOwnSearch"
+        class="order-4 md:order-none w-full md:w-64 pb-2 md:pb-0"
+      >
         <SearchForm />
       </div>
     </div>
