@@ -30,9 +30,9 @@ defineProps<{
             v-if="external"
             name="i-lucide-external-link"
             class="size-4 ms-1.5 align-[-1px] text-mf-ink-muted"
-            role="img"
-            aria-label="(external site)"
+            aria-hidden="true"
           />
+          <span class="sr-only">(external site)</span>
         </h2>
         <p
           v-if="pronouns"
