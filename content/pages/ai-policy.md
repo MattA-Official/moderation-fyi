@@ -8,9 +8,9 @@ moderation.fyi exists to share what moderators have learnt from doing the job. T
 
 ## The short version
 
-- **Website code:** AI tools are fine. You're responsible for what you submit.
-- **Guides, templates and articles:** write them yourself. Tools that check or tidy your own writing, such as spellcheckers and grammar checkers, are fine.
-- **If you're unsure,** say what you used in your pull request and we'll talk it through.
+- You can use AI tools for the website's code, and you're responsible for what you submit.
+- Write guides, templates and articles yourself. Tools that check or tidy your own writing, such as spellcheckers and grammar checkers, are fine.
+- If you're unsure, say what you used in your pull request and we'll talk it through.
 
 ## Writing content
 
@@ -34,7 +34,7 @@ These tools help you say what you mean without changing what you say:
 
 ### What isn't
 
-- asking an AI tool to write, draft, outline, expand, summarise or "improve" a guide, template, article or bio
+- asking an AI tool to write, draft, outline, expand, summarise or 'improve' a guide, template, article or bio
 - pasting in AI-written examples, scenarios, rule wording or message templates
 - using AI tools as a source of facts. If you used one to help you find something, check it against a real source and cite that source instead.
 - AI-generated images, including author avatars

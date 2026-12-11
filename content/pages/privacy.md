@@ -12,7 +12,7 @@ You don't need an account to read anything on moderation.fyi. We don't use adver
 
 The site is hosted on [Cloudflare](https://www.cloudflare.com/privacypolicy/), which processes technical information such as your IP address and browser details in order to deliver pages and protect the site from abuse. These logs are kept for a short period and are used only to keep the site running.
 
-Your browser's local storage is used to remember a small number of preferences, such as light or dark mode and whether you've dismissed the announcement banner. This information never leaves your device.
+Your browser's local storage is used to remember whether you prefer light or dark mode. This information never leaves your device.
 
 ## Newsletter
 

@@ -80,7 +80,7 @@ const columns = [{
             class="size-4 text-mf-accent"
             aria-label="care"
           />
-          by volunteer mods, usually after midnight.
+          by volunteer mods.
         </p>
       </div>
     </div>

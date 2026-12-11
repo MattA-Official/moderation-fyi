@@ -28,7 +28,7 @@ const stale = computed(() => isStale(props.reviewed))
       class="max-w-measure-wide"
     >
       <p>
-        Last reviewed over a year ago — may be out of date. <NuxtLink
+        Last reviewed over a year ago, so it may be out of date. <NuxtLink
           :to="editLink"
           external
         >Want to refresh it?</NuxtLink>

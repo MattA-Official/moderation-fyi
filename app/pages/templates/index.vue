@@ -26,7 +26,7 @@ useSeoMeta({
         Templates
       </h1>
       <p class="mf-lede max-w-measure-wide">
-        Rules, removal reasons, ban messages and appeal forms. Copy one, fill in the bracketed bits and make it your own.
+        Rules, removal reasons, ban messages and appeal forms. Copy one, fill in the highlighted placeholders and adapt it to your community.
       </p>
     </header>
 

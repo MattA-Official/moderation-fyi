@@ -50,19 +50,16 @@ The examples already in each folder show every supported front matter field.
 
 Create a Markdown file in `content/authors/` (for example `your-name.md`) with your name and a one-line description, then list the file name, without `.md`, in the `authors` field of your content. You can add an avatar too; without one, we show your initials.
 
-You then have two options:
+You can then either write a short bio below the front matter, which appears at `/authors/your-name` along with everything you've written here, or set `link` to the address of your own site or profile so that your name links there instead. With a link you won't get a bio page.
 
-- **A bio page on moderation.fyi.** Write a short bio below the front matter and it appears at `/authors/your-name`, along with everything you've written here.
-- **A link to your own site or profile.** Set `link` to its address instead, and your name will link there. You won't get a bio page.
-
-Write your bio in the third person ("Sam has moderated…") and keep it to three or four short paragraphs. Good bios cover:
+Write your bio in the third person ('Sam has moderated…') and keep it to three or four short paragraphs. Good bios cover:
 
 - what you moderate, on which platforms, and for how long
 - what you know most about, or what your team is known for
 - why you write for moderation.fyi, or what you tend to write about
 - optionally, one line about life outside moderation
 
-You can also add your pronouns, the year you started moderating, the platforms you moderate on and a few "Elsewhere" links. `sam-okafor.md` shows every field in use.
+You can also add your pronouns, the year you started moderating, the platforms you moderate on and a few 'Elsewhere' links. `sam-okafor.md` shows every field in use.
 
 ### Open a pull request
 
@@ -74,10 +71,10 @@ Open a pull request against the `dev` branch. A maintainer will review it, sugge
 Write mod-to-mod: a peer with more experience, not a guru or a trainer.
 
 - Lead with what to do. Explain why afterwards, if at all.
-- Use plain British English and small words: "stop", not "cease".
+- Use plain British English and small words: 'stop', not 'cease'.
 - Keep paragraphs to two to four sentences, and use headings rather than bold phrases to signpost.
 - Be specific. Real examples and exact wording beat general advice.
-- Cite factual claims, and hedge honestly: "on Discord specifically", "most servers this size".
+- Cite factual claims, and hedge honestly: 'on Discord specifically', 'most servers this size'.
 - Never include identifying details of real users or communities without permission.
 - Write it yourself. Spellcheckers and proofreading tools are fine, but AI-written text isn't. See our [AI usage policy](/ai-policy) for details.
 
