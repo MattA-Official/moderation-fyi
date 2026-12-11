@@ -5,7 +5,7 @@ description: Free, practical, community-driven resources for the volunteers who 
 
 ## Why we exist
 
-Millions of online communities, including Discord servers, subreddits, Twitch channels, forums and group chats, are kept running by volunteers. Most moderators learn the job on the fly, often in the middle of a crisis, with little more than advice scattered across old forum threads and platform help centres.
+Millions of Discord servers, subreddits, Twitch channels, forums and group chats are kept running by volunteers. Most moderators learn the job on the fly, often in the middle of a crisis, with little more than advice scattered across old forum threads and platform help centres.
 
 moderation.fyi collects that hard-won knowledge in one place, so every mod can use what others have already learnt.
 
@@ -21,7 +21,7 @@ moderation.fyi collects that hard-won knowledge in one place, so every mod can u
   :::
 
   :::card{title="Articles" to="/articles"}
-  Case studies, opinion and deeper dives into the wider world of online safety.
+  Case studies, opinion pieces and longer reads on online safety more broadly.
   :::
 ::
 
@@ -35,4 +35,4 @@ moderation.fyi collects that hard-won knowledge in one place, so every mod can u
 
 ## Who's behind it
 
-moderation.fyi is an open-source project maintained by volunteer moderators. You can [meet the authors](/authors), and anyone can [contribute](/contribute), whether that means writing a guide, sharing a template, fixing a typo or improving the website itself.
+moderation.fyi is an open-source project run by one volunteer moderator, [Matt Adcock](/authors/matt-adcock), with help from anyone who contributes. You can [meet the authors](/authors), and anyone can [contribute](/contribute), whether that means writing a guide, sharing a template, fixing a typo or improving the website itself.

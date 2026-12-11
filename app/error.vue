@@ -29,10 +29,10 @@ useSeoMeta({
           </h1>
           <p class="mf-lede">
             <template v-if="notFound">
-              Either it never was, or it moved. Try the search, or browse the library — most things on the site can be found in two clicks.
+              It may have moved, or the link may be wrong. Try the search, or browse the guides, templates and articles from the menu.
             </template>
             <template v-else>
-              It's not you, it's us. Give it a minute and try again, or search for what you were after.
+              Something went wrong on our side. Give it a minute and try again, or search for what you were after.
             </template>
           </p>
           <SearchForm large />

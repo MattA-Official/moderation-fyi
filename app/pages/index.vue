@@ -29,10 +29,10 @@ const quickSearches = [
 const platforms = ['Discord servers', 'subreddits', 'Twitch channels', 'Matrix rooms', 'forums', 'group chats']
 
 const principles = [
-  { title: 'Useful first', description: 'The first sentence tells you what to do. The theory can wait.', icon: 'i-lucide-list-checks' },
-  { title: 'Mod to mod', description: 'Written by peers with a few more reps, not gurus or corporate trainers.', icon: 'i-lucide-messages-square' },
+  { title: 'Useful first', description: 'Each page starts with what to do, and the background comes after.', icon: 'i-lucide-list-checks' },
+  { title: 'Mod to mod', description: 'Written by other moderators who have been doing it a little longer, the way a colleague would explain it.', icon: 'i-lucide-messages-square' },
   { title: 'Honest about the work', description: 'We name the hard parts, cite our sources and say what we don\'t know.', icon: 'i-lucide-scale' },
-  { title: 'Free and open', description: 'No paywalls, no accounts, no tracking. Everything lives on GitHub.', icon: 'i-lucide-heart-handshake' },
+  { title: 'Free and open', description: 'There are no paywalls, accounts or tracking, and everything is published on GitHub.', icon: 'i-lucide-heart-handshake' },
 ]
 
 const entryPoints = [
@@ -84,7 +84,7 @@ useSeoMeta({
             Moderation, written by <span class="mf-highlight">people who've done it.</span>
           </h1>
           <p class="mf-lede">
-            Practical guides and copy-and-paste templates for volunteer mods on Discord, Reddit, Twitch and beyond. From writing your first rules to growing a mod team, and everything in between.
+            Practical guides and copy-and-paste templates for volunteer mods on Discord, Reddit, Twitch and beyond, from writing your first rules to growing a mod team.
           </p>
           <SearchForm large />
           <div class="flex flex-wrap items-center gap-2">
@@ -125,7 +125,7 @@ useSeoMeta({
             </li>
           </ul>
           <p class="font-serif text-base/[26px] text-mf-ink">
-            Good moderation travels. Where a platform's settings matter, the guide tells you.
+            Most of the advice works on any platform, and where a platform's own settings matter, the guide says so.
           </p>
         </aside>
       </section>
@@ -184,7 +184,7 @@ useSeoMeta({
             id="latest-guides"
             class="mf-h2"
           >
-            Fresh guides
+            Latest guides
           </h2>
           <NuxtLink
             to="/guides"
@@ -221,7 +221,7 @@ useSeoMeta({
             id="latest-templates"
             class="mf-h2"
           >
-            Ready to copy
+            Latest templates
           </h2>
           <NuxtLink
             to="/templates"
@@ -258,7 +258,7 @@ useSeoMeta({
             id="latest-articles"
             class="mf-h2"
           >
-            Worth a read
+            Latest articles
           </h2>
           <NuxtLink
             to="/articles"
@@ -293,10 +293,10 @@ useSeoMeta({
           id="principles"
           class="mf-h2 mb-2"
         >
-          Built by mods, for mods
+          What you can expect from every page
         </h2>
         <p class="font-serif text-lg/[29px] text-mf-ink max-w-measure mb-8">
-          Moderation is mostly unpaid, often thankless and usually done at odd hours. Here's what we promise in return.
+          Moderation is mostly unpaid and often done at odd hours, so we hold every page to the same four standards.
         </p>
         <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div
@@ -336,7 +336,7 @@ useSeoMeta({
             Learnt something the hard way?
           </h2>
           <p class="font-serif text-lg/[29px] text-mf-ink">
-            Write it up and save the next mod the trouble. Guides, templates, fixes and typos are all welcome, and every contributor gets credited.
+            Write it up so the next mod doesn't have to learn it the same way. New guides and templates are welcome, and so are fixes for typos, and every contributor is credited.
           </p>
           <div class="flex flex-wrap gap-3">
             <UButton
@@ -375,7 +375,7 @@ useSeoMeta({
             Get new guides by email
           </h2>
           <p class="font-serif text-lg/[29px] text-mf-ink">
-            An occasional email when something new goes up. No spam, no tracking, unsubscribe whenever you like.
+            We send an occasional email when something new goes up, and you can unsubscribe whenever you like.
           </p>
           <NewsletterForm />
           <p class="font-sans text-sm text-mf-ink-muted">

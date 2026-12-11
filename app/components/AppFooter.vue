@@ -81,7 +81,7 @@ const columns = [{
             aria-hidden="true"
           />
           <span class="sr-only">care</span>
-          by volunteer mods, usually after midnight.
+          by volunteer mods.
         </p>
       </div>
     </div>

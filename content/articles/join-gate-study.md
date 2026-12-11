@@ -24,9 +24,9 @@ For twelve weeks, new members of our server had to wait ten minutes after joinin
 - Raid incidents fell from 14 to 3.
 - Messages removed as spam in a member's first hour fell by 71%.
 - The share of new members who ever posted fell slightly, from 38% to 35%.
-- Mod actions per week fell by about a third, most of it in the evening, when raids usually hit.
+- Mod actions per week fell by about a third.
 
-Our take: for a server our size, the trade-off was clearly worth it. The three per cent of newcomers we may have lost is real, though, and we cover what we did about it below.
+Our take: for a server our size, the trade-off was clearly worth it. The three-point drop in newcomers who posted is real, though, and we cover what we did about it below.
 
 ## Background
 
@@ -42,10 +42,10 @@ On 2 June we turned on Discord's built-in rule that members must wait ten minute
 
 We compared the twelve weeks before the change (10 March to 1 June) with the twelve weeks after (2 June to 24 August). We used:
 
-- **Raid incidents**, from our incident log, using the definition above.
-- **Early spam removals**, counted from our bot's logs: messages deleted as spam within an hour of the author joining.
-- **Newcomer participation**: the share of members who joined in each period and sent at least one message within 30 days.
-- **Mod actions per week**: bans, kicks, timeouts and deletions from the audit log.
+- raid incidents, from our incident log, using the definition above
+- early spam removals, counted from our bot's logs: messages deleted as spam within an hour of the author joining
+- newcomer participation, meaning the share of members who joined in each period and sent at least one message within 30 days
+- mod actions per week (bans, kicks, timeouts and deletions) from the audit log
 
 ## Results
 
@@ -57,7 +57,7 @@ We compared the twelve weeks before the change (10 March to 1 June) with the twe
 | Newcomers who posted in 30 days   |    38% |   35% | −3 pts |
 | Mod actions per week (average)    |    412 |   276 |  −33% |
 
-All three raids after the change came from accounts that had joined in advance and waited out the timer. That told us the gate filters out the opportunistic raids, not the planned ones.
+All three raids after the change came from accounts that had joined in advance and waited out the timer. That suggests the gate stops opportunistic raids but not planned ones, although three raids is a small sample.
 
 ## What surprised us
 
