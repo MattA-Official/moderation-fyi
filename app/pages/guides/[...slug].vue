@@ -120,7 +120,7 @@ useSchemaOrg([
               class="size-4 ms-1 align-[-2px] text-mf-ink-muted"
               aria-hidden="true"
             />
-          <span class="sr-only">(external)</span>
+            <span class="sr-only">(external)</span>
           </span>
         </li>
       </ul>
