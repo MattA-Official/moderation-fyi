@@ -21,6 +21,8 @@ function submit() {
 <template>
   <form
     role="search"
+    :aria-label="props.large ? undefined : 'Site search'"
+    :aria-labelledby="props.large ? `${id}-label` : undefined"
     action="/search"
     method="get"
     :class="{ 'w-full': props.large }"
@@ -28,6 +30,7 @@ function submit() {
   >
     <label
       v-if="props.large"
+      :id="`${id}-label`"
       :for="id"
       class="mf-search__label"
     >Find a resource</label>
@@ -46,7 +49,7 @@ function submit() {
         type="search"
         name="q"
         class="mf-search__input"
-        :placeholder="placeholder"
+        :placeholder="props.large ? placeholder : 'Search'"
         :aria-label="props.large ? undefined : 'Search the library'"
         autocomplete="off"
       >

@@ -6,7 +6,7 @@ const { data: templates } = await useAsyncData('templates-list', () => queryColl
 
 const optionLabel = await useFacetLabels()
 const { search, filters, from, to, sort, sorts, results, options, filterCount, reset, active } = useResourceFilters(templates, ['topics', 'platforms', 'templateType', 'category', 'authors'], {
-  labels: { category: 'Kind' },
+  labels: { templateType: 'Format', category: 'Used for' },
   advanced: ['authors'],
   optionLabel,
   dateField: 'publishedAt',
@@ -54,6 +54,7 @@ useSeoMeta({
         <ResourceCard
           v-for="template in results"
           :key="template.path"
+          heading="h2"
           :to="template.path"
           :title="template.title"
           :description="template.description"

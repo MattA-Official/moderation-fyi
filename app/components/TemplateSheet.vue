@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useClipboard } from '@vueuse/core'
-
 // A framed sheet that sets copyable template text apart from the page around it
 const props = withDefaults(defineProps<{
   title: string
@@ -20,9 +18,6 @@ const views = [
   { label: 'Preview', value: 'preview', icon: 'i-lucide-eye' },
   { label: 'Markdown', value: 'markdown', icon: 'i-lucide-code' },
 ]
-
-// The label itself confirms the copy; no toast or pop-up
-const { copy, copied } = useClipboard({ copiedDuring: 2000 })
 </script>
 
 <template>
@@ -58,19 +53,21 @@ const { copy, copied } = useClipboard({ copiedDuring: 2000 })
           color="neutral"
           :aria-label="`Show ${props.title} as`"
         />
-        <UTooltip :text="copied ? 'Copied' : 'Copy'">
-          <UButton
-            :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-            :aria-label="copied ? 'Copied' : `Copy ${props.title}`"
-            color="neutral"
-            variant="ghost"
-            square
-            @click="copy(filled)"
-          />
-        </UTooltip>
+        <TemplateCopyButton
+          :markdown="props.markdown"
+          label="Copy"
+          :aria-label="`Copy ${props.title}`"
+          color="neutral"
+          variant="outline"
+          size="sm"
+        />
       </div>
     </header>
 
+    <TemplateBlanks
+      :markdown="props.markdown"
+      class="px-5 pt-4 sm:px-10 mf-no-print"
+    />
     <div
       v-show="view === 'preview'"
       class="mf-prose mf-template-sheet__body"

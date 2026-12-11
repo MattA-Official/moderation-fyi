@@ -9,6 +9,11 @@ const links = [
   { label: 'About', to: '/about' },
 ]
 
+// The homepage, search results and error pages have a large search of their
+// own, so the header's would be a second box doing the same job
+const error = useError()
+const hasOwnSearch = computed(() => route.path === '/' || route.path === '/search' || !!error.value)
+
 function isCurrent(to: string) {
   return route.path === to || route.path.startsWith(`${to}/`)
 }
@@ -36,7 +41,8 @@ function isCurrent(to: string) {
             <NuxtLink
               :to="link.to"
               :aria-current="isCurrent(link.to) ? 'page' : undefined"
-              class="inline-flex items-center min-h-11 font-sans text-base border-b-2 border-transparent hover:border-mf-rule-strong aria-[current=page]:font-bold aria-[current=page]:text-mf-accent aria-[current=page]:border-mf-accent"
+              :data-label="link.label"
+              class="inline-flex flex-col justify-center min-h-11 after:content-[attr(data-label)] after:font-bold after:h-0 after:invisible after:overflow-hidden font-sans text-base border-b-2 border-transparent hover:border-mf-rule-strong aria-[current=page]:font-bold aria-[current=page]:text-mf-accent aria-[current=page]:border-mf-accent"
               :class="isCurrent(link.to) ? '' : 'text-mf-ink'"
             >
               {{ link.label }}
@@ -52,7 +58,10 @@ function isCurrent(to: string) {
         />
       </div>
 
-      <div class="order-4 md:order-none w-full md:w-64 pb-2 md:pb-0">
+      <div
+        v-if="!hasOwnSearch"
+        class="order-4 md:order-none w-full md:w-64 pb-2 md:pb-0"
+      >
         <SearchForm />
       </div>
     </div>

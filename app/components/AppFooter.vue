@@ -78,8 +78,9 @@ const columns = [{
           <UIcon
             name="i-lucide-heart"
             class="size-4 text-mf-accent"
-            aria-label="care"
+            aria-hidden="true"
           />
+          <span class="sr-only">care</span>
           by volunteer mods.
         </p>
       </div>

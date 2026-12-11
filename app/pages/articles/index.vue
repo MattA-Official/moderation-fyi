@@ -69,6 +69,7 @@ useSeoMeta({
         <ResourceCard
           v-for="article in results"
           :key="article.path"
+          heading="h2"
           :to="article.path"
           :title="article.title"
           :description="article.description"

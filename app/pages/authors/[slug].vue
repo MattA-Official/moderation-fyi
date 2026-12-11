@@ -122,8 +122,9 @@ useSchemaOrg([
           <UIcon
             name="i-lucide-external-link"
             class="size-4 ms-1 align-[-2px] text-mf-ink-muted"
-            aria-label="(external)"
+            aria-hidden="true"
           />
+          <span class="sr-only">(external)</span>
         </li>
       </ul>
     </section>
