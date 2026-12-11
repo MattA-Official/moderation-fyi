@@ -23,3 +23,6 @@ logs
 .env
 .env.*
 !.env.example
+
+# Impeccable skill: a local engine binary, if one is ever placed beside the launcher
+.claude/skills/impeccable/scripts/bin/
