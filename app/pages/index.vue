@@ -86,7 +86,7 @@ useSchemaOrg([
           Moderation, written by <span class="mf-highlight">people who've done it.</span>
         </h1>
         <p class="mf-lede">
-          Practical guides and copy-and-paste templates for volunteer mods on Discord, Reddit, Twitch and beyond. From writing your first rules to growing a mod team, and everything in between.
+          Practical guides and copy-and-paste templates for volunteer mods on Discord, Reddit, Twitch and beyond, from writing your first rules to growing a mod team.
         </p>
       </section>
 
@@ -205,7 +205,7 @@ useSchemaOrg([
           </li>
         </ul>
         <p class="mf-small">
-          Good moderation travels. Where a platform's settings matter, the guide will tell you. Fancy helping write them? The project is <NuxtLink
+          Most of the advice works on any platform, and where a platform's own settings matter, the guide will say so. If you'd like to help write them, the project is <NuxtLink
             to="https://github.com/MattA-Official/moderation-fyi"
             target="_blank"
             class="mf-link"
