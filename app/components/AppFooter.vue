@@ -78,6 +78,7 @@ const columns = [{
           <UIcon
             name="i-lucide-heart"
             class="size-4 text-mf-accent"
+            role="img"
             aria-label="care"
           />
           by volunteer mods, usually after midnight.

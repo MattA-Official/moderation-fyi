@@ -8,16 +8,21 @@ defineProps<{
   tags?: string[]
   /** A meta line instead of tags, e.g. a date */
   meta?: string
+  /** h2 where the cards sit straight under the page's h1, as on the listings */
+  heading?: 'h2' | 'h3'
 }>()
 </script>
 
 <template>
   <article class="mf-card">
-    <h3 class="mf-card__title">
+    <component
+      :is="heading ?? 'h3'"
+      class="mf-card__title"
+    >
       <NuxtLink :to="to">
         {{ title }}
       </NuxtLink>
-    </h3>
+    </component>
     <p
       v-if="description"
       class="mf-card__desc line-clamp-3"

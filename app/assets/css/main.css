@@ -40,9 +40,39 @@
   font-display: swap;
 }
 
+/* Metric-matched fallbacks, so text keeps its size and line breaks while the
+ * web fonts load and nothing jumps when they swap in. Values come from the
+ * font files with Capsize; regenerate them if a font file changes. */
+@font-face {
+  font-family: "Source Serif 4 Fallback";
+  src: local("Georgia");
+  ascent-override: 96.4195%;
+  descent-override: 31.1781%;
+  line-gap-override: 0%;
+  size-adjust: 107.4471%;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  ascent-override: 98.7991%;
+  descent-override: 31.7282%;
+  line-gap-override: 0%;
+  size-adjust: 99.5961%;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  font-weight: 700;
+  ascent-override: 91.7715%;
+  descent-override: 29.4713%;
+  line-gap-override: 0%;
+  size-adjust: 107.2228%;
+}
+
 @theme {
-  --font-serif: "Source Serif 4", Charter, "Bitstream Charter", Cambria, Georgia, serif;
-  --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", "Source Serif 4 Fallback", Charter, "Bitstream Charter", Cambria, Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible Next Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
   /* Palettes Nuxt UI builds its colour scales from (app.config.ts). The
@@ -299,7 +329,9 @@ body {
   flex-wrap: wrap;
   gap: 8px;
   padding: 0;
-  margin: 0;
+  /* No margin here: Tailwind's base styles already zero it, and an unlayered
+   * margin would beat space-y-* utilities and butt the pills against the
+   * heading that follows */
   list-style: none;
 }
 .mf-pill {
@@ -369,8 +401,10 @@ body {
     padding: 24px;
   }
 }
-.mf-card:hover {
-  border-color: var(--mf-rule-strong);
+@media (hover: hover) {
+  .mf-card:hover {
+    border-color: var(--mf-rule-strong);
+  }
 }
 .mf-card:focus-within {
   outline: 3px solid var(--mf-focus);
@@ -545,8 +579,10 @@ body {
 .mf-card {
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.mf-card:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .mf-card:hover {
+    transform: translateY(-2px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .mf-card,
@@ -664,8 +700,17 @@ body {
   line-height: 20px;
   color: var(--mf-ink-muted);
 }
+/* Author names sit inside a sentence, so they need an underline as well as
+ * colour to read as links (WCAG 1.4.1). */
 .mf-credit a {
   color: var(--mf-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--mf-rule-strong);
+}
+.mf-credit a:hover {
+  text-decoration-color: currentColor;
 }
 
 /* ---------- Type styles ---------- */

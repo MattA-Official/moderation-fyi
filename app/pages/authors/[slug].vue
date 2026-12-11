@@ -122,6 +122,7 @@ useSchemaOrg([
           <UIcon
             name="i-lucide-external-link"
             class="size-4 ms-1 align-[-2px] text-mf-ink-muted"
+            role="img"
             aria-label="(external)"
           />
         </li>
