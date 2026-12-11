@@ -36,7 +36,8 @@ function isCurrent(to: string) {
             <NuxtLink
               :to="link.to"
               :aria-current="isCurrent(link.to) ? 'page' : undefined"
-              class="inline-flex items-center min-h-11 font-sans text-base border-b-2 border-transparent hover:border-mf-rule-strong aria-[current=page]:font-bold aria-[current=page]:text-mf-accent aria-[current=page]:border-mf-accent"
+              :data-label="link.label"
+              class="inline-flex flex-col justify-center min-h-11 after:content-[attr(data-label)] after:font-bold after:h-0 after:invisible after:overflow-hidden font-sans text-base border-b-2 border-transparent hover:border-mf-rule-strong aria-[current=page]:font-bold aria-[current=page]:text-mf-accent aria-[current=page]:border-mf-accent"
               :class="isCurrent(link.to) ? '' : 'text-mf-ink'"
             >
               {{ link.label }}

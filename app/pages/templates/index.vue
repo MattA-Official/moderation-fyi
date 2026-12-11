@@ -54,6 +54,7 @@ useSeoMeta({
         <ResourceCard
           v-for="template in results"
           :key="template.path"
+          heading="h2"
           :to="template.path"
           :title="template.title"
           :description="template.description"

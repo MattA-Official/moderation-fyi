@@ -47,7 +47,7 @@ useEventListener(import.meta.client ? document : undefined, 'click', onClick)
     v-model:open="open"
     title="You're leaving moderation.fyi"
     :description="destination ? `This link goes to ${destination.host}, a site we don't run. We can't vouch for what's on it.` : undefined"
-    :ui="{ title: 'font-serif font-semibold text-[21px]/7 text-mf-ink', description: 'font-serif text-base/[26px] text-mf-ink' }"
+    :ui="{ title: 'pe-10 font-serif font-semibold text-[21px]/7 text-mf-ink', description: 'font-serif text-base/[26px] text-mf-ink' }"
   >
     <template #body>
       <p

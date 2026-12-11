@@ -140,7 +140,7 @@ const chips = computed<Chip[]>(() => [
         </UButton>
 
         <template #content>
-          <div class="w-[min(calc(100vw-2rem),26rem)] max-h-[min(70vh,36rem)] overflow-y-auto p-4 space-y-5">
+          <div class="w-[min(calc(100vw-2rem),26rem)] max-h-[min(70vh,36rem)] overflow-y-auto overscroll-contain p-4 space-y-5">
             <div
               v-for="option in pills"
               :key="option.key"

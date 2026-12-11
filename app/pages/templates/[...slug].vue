@@ -52,6 +52,7 @@ const rendered = computed(() => {
 
 // The label itself confirms the copy; no toast or pop-up
 const { copy, copied } = useClipboard({ copiedDuring: 2000 })
+const copyLabel = computed(() => snippets.value.size ? 'Copy all snippets' : 'Copy template')
 
 const fileName = computed(() => `${template.value!.stem.split('/').pop()}.md`)
 
@@ -62,7 +63,8 @@ function downloadTemplate() {
   link.href = url
   link.download = fileName.value
   link.click()
-  URL.revokeObjectURL(url)
+  // Some browsers start the download after click() returns, so give it a moment
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 useSeoMeta({
@@ -100,10 +102,26 @@ useSchemaOrg([
       >
         <div class="flex flex-wrap gap-3 mf-no-print">
           <UButton
-            :label="copied ? 'Copied' : snippets.size ? 'Copy all snippets' : 'Copy template'"
             :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
             @click="copy(fillIn(copyable))"
-          />
+          >
+            <!-- Both labels share one grid cell, so the button keeps the width
+                 of the longer one and Download doesn't jump when it changes -->
+            <span class="grid">
+              <span
+                class="col-start-1 row-start-1"
+                :class="{ invisible: copied }"
+              >{{ copyLabel }}</span>
+              <span
+                class="col-start-1 row-start-1"
+                :class="{ invisible: !copied }"
+              >Copied</span>
+            </span>
+          </UButton>
+          <span
+            class="sr-only"
+            aria-live="polite"
+          >{{ copied ? 'Copied to your clipboard' : '' }}</span>
           <UButton
             v-if="template.downloadable"
             label="Download as Markdown"
