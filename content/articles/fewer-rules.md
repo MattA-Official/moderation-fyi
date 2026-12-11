@@ -16,7 +16,7 @@ platforms:
 This is an example article by a fictional author, to show what an opinion piece on moderation.fyi looks like.
 ::
 
-Every mod team I've joined has had the same reflex. Something messy happens, someone in the mod chat says 'we should have a rule for that', and by the end of the week the sidebar is one bullet point longer.
+Every mod team I've joined has had the same reflex. Something messy happens, someone in the mod chat says "we should have a rule for that", and by the end of the week the sidebar is one bullet point longer.
 
 I've done it myself more times than I'd like to admit. I think it's one of the most common mistakes we make, and I'd like us to stop.
 
@@ -24,7 +24,7 @@ I've done it myself more times than I'd like to admit. I think it's one of the m
 
 A rule's job is to tell members what the community expects of them. Most new rules aren't written for members, though. They're written so the mod team feels covered: so that next time, we can point at something.
 
-You can usually spot these rules by their wording: 'No posts that, in the opinion of the moderators, are low effort.' Nobody reading that learns anything about what to post. It's a note to ourselves, pinned where everyone else has to read it.
+You can usually spot these rules by their wording: "No posts that, in the opinion of the moderators, are low effort." Nobody reading that learns anything about what to post. It's a note to ourselves, pinned where everyone else has to read it.
 
 ## Every rule makes the others weaker
 
@@ -44,6 +44,6 @@ If a rule survives all three, write it. Then look for one you can delete.
 
 ## The objection I always hear
 
-'Without a specific rule, people will argue every removal.' Some will. They'll argue with a specific rule too: they'll just argue about the wording instead. A short, honest removal message does more to settle an argument than a rule written like a contract.
+"Without a specific rule, people will argue every removal." Some will. They'll argue with a specific rule too: they'll just argue about the wording instead. A short, honest removal message does more to settle an argument than a rule written like a contract.
 
 Rules still matter, and a short list of clear ones, applied consistently, does more than a long list applied whenever someone remembers. Next time your team reaches for a new one, try deleting one first.
