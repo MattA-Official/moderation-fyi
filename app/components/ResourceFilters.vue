@@ -45,7 +45,7 @@ const ANY = '__any'
 
 const pills = computed(() => props.options.filter(option => !option.advanced))
 const dropdowns = computed(() => props.options.filter(option => option.advanced))
-const hasAdvanced = computed(() => dropdowns.value.length > 0 || Boolean(props.dateLabel) || props.sorts.length > 1)
+const hasAdvanced = computed(() => dropdowns.value.length > 0 || Boolean(props.dateLabel))
 const advancedActive = computed(() => Boolean(from.value || to.value) || dropdowns.value.some(option => filters.value[option.key]?.length))
 const advancedOpen = ref(advancedActive.value)
 
@@ -251,24 +251,23 @@ const chips = computed<Chip[]>(() => [
                       </template>
                     </UInputDate>
                   </UFormField>
-
-                  <UFormField
-                    v-if="sorts.length > 1"
-                    label="Sort by"
-                    :ui="{ label: 'text-sm' }"
-                  >
-                    <USelect
-                      v-model="sort"
-                      :items="sorts"
-                      class="w-full"
-                    />
-                  </UFormField>
                 </div>
               </template>
             </UCollapsible>
           </div>
         </template>
       </UPopover>
+
+      <!-- Sorting changes the order, not what's shown, so it sits out here -->
+      <USelect
+        v-if="sorts.length > 1"
+        v-model="sort"
+        :items="sorts"
+        size="lg"
+        icon="i-lucide-arrow-down-up"
+        aria-label="Sort by"
+        class="w-auto min-h-11"
+      />
     </div>
 
     <div

@@ -254,6 +254,12 @@ body {
     font-family: var(--font-serif);
     font-weight: 600;
   }
+  /* No single word stranded on a paragraph's last line */
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
 }
 
 /* One focus ring everywhere: solid 3px in `focus`, offset 2px */
@@ -353,6 +359,13 @@ body {
   background: var(--mf-ink);
   border-color: var(--mf-ink);
   color: var(--mf-paper);
+}
+/* Inverted ink is near-white at night, the brightest thing on a card;
+ * the accent's soft ground keeps the pill solid without glaring */
+.dark .mf-pill--format {
+  background: var(--mf-accent-soft);
+  border-color: var(--mf-accent-soft);
+  color: var(--mf-accent-strong);
 }
 .mf-pill--filter {
   min-block-size: 44px;
@@ -764,7 +777,6 @@ body {
   border: 1.5px solid var(--mf-rule-strong);
   border-radius: 14px;
   background: var(--mf-paper-raised);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
   overflow: hidden;
 }
 .mf-template-sheet__bar {

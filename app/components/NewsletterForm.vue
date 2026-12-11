@@ -76,17 +76,20 @@ async function onSubmit(event: FormSubmitEvent<Schema>) {
     <UButton
       type="submit"
       label="Get updates"
-      color="neutral"
-      variant="outline"
       :loading="loading"
       class="sm:mt-7 justify-center"
     />
     <p
       v-if="failure"
-      class="sm:col-span-3 font-sans text-sm text-mf-ink"
+      class="sm:col-span-3 flex items-start gap-1.5 font-sans text-sm text-mf-warning"
       role="alert"
     >
-      {{ failure }}
+      <UIcon
+        name="i-lucide-circle-alert"
+        class="size-4 shrink-0 mt-0.5"
+        aria-hidden="true"
+      />
+      <span>{{ failure }}</span>
     </p>
   </UForm>
 </template>

@@ -80,13 +80,18 @@ const { filters, from, to, sort, sorts, results, options, filterCount, reset, ac
   ],
 })
 
-function excerpt(text: string, words: string[]) {
+function excerpt(content: string, words: string[]) {
+  // Template placeholders read as their label, without the brackets
+  const text = content.replace(/\{([^{}\n]{1,60})\}/g, (_, name: string) => placeholderParts(name.trim()).label)
   const lower = text.toLowerCase()
   // A section can match on its page's title alone; then start at the top
   const found = words.map(word => lower.indexOf(word)).filter(index => index >= 0)
-  const at = found.length ? Math.max(0, Math.min(...found) - 60) : 0
-  const slice = text.slice(at, at + 200)
-  return `${at > 0 ? '…' : ''}${slice}${at + 200 < text.length ? '…' : ''}`
+  let start = found.length ? Math.max(0, Math.min(...found) - 60) : 0
+  let end = Math.min(text.length, start + 200)
+  // Cut at spaces, never mid-word
+  if (start > 0) start = text.indexOf(' ', start) + 1 || start
+  if (end < text.length) end = text.lastIndexOf(' ', end) > start ? text.lastIndexOf(' ', end) : end
+  return `${start > 0 ? '…' : ''}${text.slice(start, end).trim()}${end < text.length ? '…' : ''}`
 }
 
 /** Splits text into parts so matched words can be wrapped in <mark> */
@@ -162,7 +167,7 @@ useSeoMeta({
                 {{ formatLabels[result.format] }}
               </li>
             </ul>
-            <h2 class="font-serif font-semibold text-[21px]/7">
+            <h2 class="max-w-measure font-serif font-semibold text-[21px]/7 text-balance">
               <NuxtLink
                 :to="result.path"
                 class="mf-link"
@@ -172,14 +177,14 @@ useSeoMeta({
             </h2>
             <p
               v-if="!result.snippets.length && result.description"
-              class="font-serif text-base/[26px] text-mf-ink"
+              class="max-w-measure font-serif text-base/[26px] text-mf-ink"
             >
               {{ result.description }}
             </p>
             <p
               v-for="snippet in result.snippets"
               :key="snippet.id"
-              class="font-serif text-base/[26px] text-mf-ink"
+              class="max-w-measure font-serif text-base/[26px] text-mf-ink"
             >
               <NuxtLink
                 v-if="snippet.heading"
@@ -215,15 +220,29 @@ useSeoMeta({
             Clear filters
           </button>
         </p>
-        <p
+        <div
           v-else
-          class="font-serif text-lg/[29px] text-mf-ink"
+          class="space-y-3 font-serif text-lg/[29px] text-mf-ink"
         >
-          Nothing yet. <NuxtLink
-            to="/contribute"
-            class="mf-link"
-          >Want to write that one?</NuxtLink>
-        </p>
+          <p>
+            Nothing matches that yet. Check the spelling, try a shorter or more general word, or browse the <NuxtLink
+              to="/guides"
+              class="mf-link"
+            >guides</NuxtLink>, <NuxtLink
+              to="/templates"
+              class="mf-link"
+            >templates</NuxtLink> and <NuxtLink
+              to="/articles"
+              class="mf-link"
+            >articles</NuxtLink>.
+          </p>
+          <p>
+            Still missing? <NuxtLink
+              to="/contribute"
+              class="mf-link"
+            >Write it up for the next mod</NuxtLink>.
+          </p>
+        </div>
       </template>
 
       <p

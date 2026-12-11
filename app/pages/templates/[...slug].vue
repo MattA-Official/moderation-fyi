@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useClipboard } from '@vueuse/core'
-
 const route = useRoute()
 const { resolveAuthors } = await useAuthors()
 
@@ -42,6 +40,24 @@ const copyable = computed(() => snippets.value.size
 // Placeholders like {name} are highlighted in the text and filled in on the
 // page; Copy, Download and the Markdown views give the filled-in text
 const placeholderValues = ref<Record<string, string>>({})
+// Kept for this tab only, so switching to Discord and back, or a reload,
+// doesn't lose them. Read after mounting so the server render still matches.
+const storageKey = `mf-template:${route.path}`
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) ?? '{}')
+    if (saved && typeof saved === 'object') placeholderValues.value = saved
+  }
+  catch { /* storage unavailable or corrupt: start empty */ }
+})
+watch(placeholderValues, (values) => {
+  try {
+    if (Object.values(values).some(value => value.trim())) sessionStorage.setItem(storageKey, JSON.stringify(values))
+    else sessionStorage.removeItem(storageKey)
+  }
+  catch { /* storage unavailable: values just won't survive a reload */ }
+})
+const anyFilled = computed(() => Object.values(placeholderValues.value).some(value => value.trim()))
 const fillIn = (text: string) => fillPlaceholders(text, placeholderValues.value)
 provide(templatePlaceholdersKey, { values: placeholderValues, fillIn })
 const rendered = computed(() => {
@@ -50,9 +66,7 @@ const rendered = computed(() => {
   return { ...template.value!, body: { ...body, value: markPlaceholders(body.value, snippets.value.size > 0) } }
 })
 
-// The label itself confirms the copy; no toast or pop-up
-const { copy, copied } = useClipboard({ copiedDuring: 2000 })
-const copyLabel = computed(() => snippets.value.size ? 'Copy all snippets' : 'Copy template')
+const copyLabel = computed(() => snippets.value.size ? 'Copy all' : 'Copy template')
 
 const fileName = computed(() => `${template.value!.stem.split('/').pop()}.md`)
 
@@ -100,35 +114,33 @@ useSchemaOrg([
         :file="`${template.stem}.${template.extension}`"
         :breadcrumb="{ label: 'All templates', to: '/templates' }"
       >
-        <div class="flex flex-wrap gap-3 mf-no-print">
-          <UButton
-            :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
-            @click="copy(fillIn(copyable))"
-          >
-            <!-- Both labels share one grid cell, so the button keeps the width
-                 of the longer one and Download doesn't jump when it changes -->
-            <span class="grid">
-              <span
-                class="col-start-1 row-start-1"
-                :class="{ invisible: copied }"
-              >{{ copyLabel }}</span>
-              <span
-                class="col-start-1 row-start-1"
-                :class="{ invisible: !copied }"
-              >Copied</span>
-            </span>
-          </UButton>
-          <span
-            class="sr-only"
-            aria-live="polite"
-          >{{ copied ? 'Copied to your clipboard' : '' }}</span>
-          <UButton
-            v-if="template.downloadable"
-            label="Download as Markdown"
-            icon="i-lucide-download"
-            color="neutral"
-            variant="outline"
-            @click="downloadTemplate"
+        <div class="space-y-3 mf-no-print">
+          <div class="flex flex-wrap gap-3">
+            <TemplateCopyButton
+              :markdown="copyable"
+              :label="copyLabel"
+            />
+            <UButton
+              v-if="template.downloadable"
+              label="Download as Markdown"
+              icon="i-lucide-download"
+              color="neutral"
+              variant="outline"
+              @click="downloadTemplate"
+            />
+            <UButton
+              v-if="anyFilled"
+              label="Clear fields"
+              icon="i-lucide-eraser"
+              color="neutral"
+              variant="ghost"
+              @click="placeholderValues = {}"
+            />
+          </div>
+          <!-- With snippets, each sheet lists its own blanks -->
+          <TemplateBlanks
+            v-if="!snippets.size"
+            :markdown="copyable"
           />
         </div>
       </PageMeta>

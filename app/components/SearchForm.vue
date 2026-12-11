@@ -49,7 +49,7 @@ function submit() {
         type="search"
         name="q"
         class="mf-search__input"
-        :placeholder="placeholder"
+        :placeholder="props.large ? placeholder : 'Search'"
         :aria-label="props.large ? undefined : 'Search the library'"
         autocomplete="off"
       >
